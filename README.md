@@ -93,6 +93,10 @@ Possibly. The session files are not an official interface. If the overlay stops 
 **Is there a macOS or Linux version?**
 No, it is built for Windows.
 
+## More tools
+
+[Why Is My PC Slow?](https://github.com/Lahik/why-is-my-pc-slow) is a tiny Windows tray app that tells you what is slowing your PC down. It opens beside this overlay.
+
 ## Contributing
 
 Issues and pull requests are welcome. If this saves you some desktop switching, a ⭐ helps other people find it.
