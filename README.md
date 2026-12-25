@@ -2,7 +2,7 @@
 
 **See every running Claude Code session on Windows at a glance, on every virtual desktop.**
 
-[![Latest release](https://img.shields.io/github/v/release/Lahik/claude-session-overlay)](https://github.com/Lahik/claude-session-overlay/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/Lahik/claude-code-session-overlay)](https://github.com/Lahik/claude-code-session-overlay/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6)
 
@@ -29,7 +29,7 @@ Running Claude Code in several VS Code windows spread over several virtual deskt
 
 ## Install
 
-1. Download `ClaudeSessionOverlay.exe` from the [latest release](https://github.com/Lahik/claude-session-overlay/releases/latest).
+1. Download `ClaudeSessionOverlay.exe` from the [latest release](https://github.com/Lahik/claude-code-session-overlay/releases/latest).
 2. Run it. The overlay appears in the bottom-right corner.
 3. To start it with Windows, right-click the overlay and choose **Start with Windows**.
 
@@ -63,8 +63,8 @@ The file is not code-signed, so Windows SmartScreen may warn you the first time.
 No Visual Studio, SDK or packages needed. It builds with the C# compiler that is already part of Windows.
 
 ```bat
-git clone https://github.com/Lahik/claude-session-overlay.git
-cd claude-session-overlay
+git clone https://github.com/Lahik/claude-code-session-overlay.git
+cd claude-code-session-overlay
 .\build.cmd
 ```
 
@@ -88,7 +88,7 @@ Windows can bring a window to the front, but it cannot see the tabs inside VS Co
 VS Code windows are recognised by the folder name in the title bar. If you changed the `window.title` setting, make sure it still includes the folder name.
 
 **Could a Claude Code update break it?**
-Possibly. The session files are not an official interface. If the overlay stops showing sessions after an update, please [open an issue](https://github.com/Lahik/claude-session-overlay/issues).
+Possibly. The session files are not an official interface. If the overlay stops showing sessions after an update, please [open an issue](https://github.com/Lahik/claude-code-session-overlay/issues).
 
 **Is there a macOS or Linux version?**
 No, it is built for Windows.
