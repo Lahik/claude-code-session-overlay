@@ -62,7 +62,7 @@ namespace ClaudeSessionOverlay
         readonly Forms.ContextMenuStrip menu = new Forms.ContextMenuStrip();
         readonly OverlayWindow overlay;
         readonly HwndSource hotkeys;
-        State? drawn;
+        System.Windows.Media.Color? drawn;
 
         public Tray(System.Windows.Application app, OverlayWindow overlay)
         {
@@ -144,9 +144,9 @@ namespace ClaudeSessionOverlay
         // The tray dot has the colour of the most urgent session.
         void Draw(State s)
         {
-            if (drawn == s) return;
-            drawn = s;
             var c = ((System.Windows.Media.SolidColorBrush)Theme.For(s)).Color;
+            if (drawn == c) return;
+            drawn = c;
             using (var bmp = new Bitmap(32, 32))
             {
                 using (var g = Graphics.FromImage(bmp))

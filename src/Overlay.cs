@@ -10,15 +10,40 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using Microsoft.Win32;
 
 namespace ClaudeSessionOverlay
 {
     static class Theme
     {
-        public static readonly Brush Panel = Make("#FA1B1C20"), Border = Make("#FF3A3C44"), Hover = Make("#FF2B2D34"),
-            Text = Make("#FFF2F2F4"), Muted = Make("#FFA4A7B0"), Chip = Make("#FF2F323A"), ChipHere = Make("#FF3D5A80"),
-            Orange = Make("#FFFFA033"), Blue = Make("#FF5AA9FF"), Green = Make("#FF4CD37B"), Gray = Make("#FF80838C"),
-            Clear = Brushes.Transparent;
+        public static readonly Brush Clear = Brushes.Transparent;
+        public static Brush Panel, Border, Hover, Text, Muted, Chip, ChipHere, Orange, Blue, Green, Gray;
+        static bool? light;
+
+        static Theme() { Refresh(); }
+
+        // Follows the light or dark choice in the Windows settings. Returns true when the colours changed.
+        public static bool Refresh()
+        {
+            bool now = 1.Equals(Registry.GetValue(
+                @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", 0));
+            if (light == now) return false;
+            light = now;
+            Panel = Pick("#FA1B1C20", "#FAF6F6F8");
+            Border = Pick("#FF3A3C44", "#FFD0D2D9");
+            Hover = Pick("#FF2B2D34", "#FFE6E7EC");
+            Text = Pick("#FFF2F2F4", "#FF1B1C20");
+            Muted = Pick("#FFA4A7B0", "#FF595C66");
+            Chip = Pick("#FF2F323A", "#FFDDDFE5");
+            ChipHere = Pick("#FF3D5A80", "#FFC5D9F2");
+            Orange = Pick("#FFFFA033", "#FFB05A00");
+            Blue = Pick("#FF5AA9FF", "#FF1A68C4");
+            Green = Pick("#FF4CD37B", "#FF12803E");
+            Gray = Pick("#FF80838C", "#FF6E717B");
+            return true;
+        }
+
+        static Brush Pick(string dark, string bright) { return Make(light == true ? bright : dark); }
 
         static Brush Make(string hex)
         {
@@ -212,6 +237,7 @@ namespace ClaudeSessionOverlay
         readonly StackPanel summary = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         readonly TextBlock arrow = Theme.Block(10, Theme.Muted, FontWeights.Normal);
         readonly TextBlock empty = Theme.Block(12, Theme.Muted, FontWeights.Normal);
+        readonly Grid header;
         readonly Dictionary<int, Row> byPid = new Dictionary<int, Row>();
         readonly SessionMonitor monitor;
         List<SessionView> views = new List<SessionView>();
@@ -246,7 +272,7 @@ namespace ClaudeSessionOverlay
             empty.Text = "No Claude Code sessions running";
             empty.Margin = new Thickness(12, 4, 12, 10);
 
-            var header = new Grid { Background = Theme.Clear, Height = 32, Cursor = Cursors.SizeAll };
+            header = new Grid { Background = Theme.Clear, Height = 32, Cursor = Cursors.SizeAll };
             header.Children.Add(summary);
             summary.Margin = new Thickness(12, 0, 34, 0);
             arrow.HorizontalAlignment = HorizontalAlignment.Right;
@@ -292,6 +318,7 @@ namespace ClaudeSessionOverlay
         void Render(List<SessionView> list)
         {
             views = list;
+            if (Theme.Refresh()) Repaint();
             foreach (int gone in byPid.Keys.Where(p => list.All(v => v.Pid != p)).ToList())
             {
                 rows.Children.Remove(byPid[gone]);
@@ -319,6 +346,21 @@ namespace ClaudeSessionOverlay
             ApplyCollapsed();
             if (++ticks % 5 == 0 && IsVisible && !MenuOpen) Native.KeepOnTop(Handle);
             if (SessionsChanged != null) SessionsChanged(list);
+        }
+
+        // Gives the new colours to everything that is built only once. The rows are built again by Render.
+        void Repaint()
+        {
+            arrow.Foreground = empty.Foreground = Theme.Muted;
+            var panel = (Border)Content;
+            panel.Background = Theme.Panel;
+            panel.BorderBrush = Theme.Border;
+            var tip = (ToolTip)header.ToolTip;
+            tip.Background = Theme.Panel;
+            tip.Foreground = Theme.Text;
+            tip.BorderBrush = Theme.Border;
+            rows.Children.Clear();
+            byPid.Clear();
         }
 
         void RenderSummary()
