@@ -22,6 +22,7 @@ Running Claude Code in several VS Code windows spread over several virtual deskt
 - **Current step** for each session, such as "Run the test suite" or "Editing theme.ts"
 - **Flashes** when a session needs you or finishes
 - **Shrinks to a small pill** when you want the space back
+- **Dark and light mode**, follows your Windows setting
 - **Tray icon** in the colour of the most urgent session
 - **No setup**: no hooks, no changes to your Claude Code settings, nothing to install
 - **Private**: reads local files only and never uses the network

@@ -15,7 +15,7 @@ using Forms = System.Windows.Forms;
 [assembly: AssemblyProduct("Claude Session Overlay")]
 [assembly: AssemblyDescription("Shows every running Claude Code session on all virtual desktops")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Lahik")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 namespace ClaudeSessionOverlay
 {
